@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f2e7" />
+    <title>BALL TOWN — ころがる街の散歩</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="サッカーボールで町を探索するゲーム"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="BALL TOWN の最初に戻る">
+          <span class="brand-ball">⚽</span>
+          <span>BALL<br />TOWN</span>
+        </a>
+        <div class="day-chip"><i></i><span id="timeLabel">DAY 01 · 15:40</span></div>
+        <button class="icon-button" id="soundButton" aria-label="サウンドを切り替え" title="サウンド">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.4.2a4 4 0 0 1 0 5.6M18.8 6.8a7.4 7.4 0 0 1 0 10.4" /></svg>
+        </button>
+      </header>
+
+      <section class="hero-copy" aria-live="polite">
+        <p class="eyebrow">WALKING WITH A BALL</p>
+        <h1>ころがるだけで、<br /><em>街がひらく。</em></h1>
+        <p class="intro">サッカーボールになって、<br />きょうの寄り道を見つけよう。</p>
+      </section>
+
+      <section class="mission-card" id="missionCard">
+        <div class="mission-top">
+          <span class="pulse-dot"></span>
+          <span class="mission-kicker">TODAY'S KICK</span>
+          <span class="progress"><b id="progressNumber">0</b> / 4</span>
+        </div>
+        <p id="missionTitle">まずは、風車広場へ。</p>
+        <div class="mission-line"><span id="missionLine"></span></div>
+      </section>
+
+      <aside class="map-card" aria-label="タウンマップ">
+        <div class="map-title"><span>MAP</span><small>OLD RIVERSIDE</small></div>
+        <canvas id="minimap" width="210" height="132"></canvas>
+        <div class="map-you"><i></i> YOU ARE HERE</div>
+      </aside>
+
+      <section class="controls-card" aria-label="操作方法">
+        <div class="keys">
+          <span>W</span><span>A</span><span>S</span><span>D</span>
+        </div>
+        <div class="controls-text"><b>ころがす</b><small>矢印キーでもOK</small></div>
+        <div class="boost-key">SPACE <small>ダッシュ</small></div>
+      </section>
+
+      <button class="about-button" id="aboutButton">HOW TO PLAY <span>↗</span></button>
+
+      <section class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast-icon" id="toastIcon">✦</span>
+        <div><b id="toastTitle">はじめよう</b><p id="toastText">目的地の光をめざして、ころがろう。</p></div>
+      </section>
+
+      <section class="landmark-label is-hidden" id="landmarkLabel">
+        <p id="landmarkType">LANDMARK</p>
+        <h2 id="landmarkName">風車広場</h2>
+        <span>ENTER ↗</span>
+      </section>
+
+      <div class="touch-controls" aria-label="タッチ操作">
+        <div class="joystick" id="joystick"><span></span></div>
+        <button class="touch-boost" id="boostButton">GO<br /><small>ダッシュ</small></button>
+      </div>
+
+      <section class="start-screen" id="startScreen">
+        <div class="start-inner">
+          <p class="eyebrow">A TINY OPEN TOWN</p>
+          <div class="big-ball">⚽</div>
+          <h2>きょうは、<br />どこまでころがろう。</h2>
+          <p>矢印キー または WASD で<br />ボールを動かせます</p>
+          <button id="startButton">街へころがる <span>→</span></button>
+          <small>音をONにして、ちいさな街の音をどうぞ</small>
+        </div>
+      </section>
+
+      <section class="modal is-hidden" id="aboutModal" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+        <div class="modal-panel">
+          <button class="close" id="closeModal" aria-label="閉じる">×</button>
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2 id="modalTitle">街は、蹴るほど<br /><em>近くなる。</em></h2>
+          <div class="how-grid">
+            <div><span>01</span><b>まちを走る</b><p>WASD / 矢印キーで、自由にころがろう。</p></div>
+            <div><span>02</span><b>光を見つける</b><p>きらめくランドマークに近づくと、スタンプを獲得。</p></div>
+            <div><span>03</span><b>寄り道する</b><p>ベンチ、店先、猫。街の端にもなにかあるかも。</p></div>
+          </div>
+          <button class="modal-go" id="modalGo">さあ、出発 →</button>
+        </div>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
